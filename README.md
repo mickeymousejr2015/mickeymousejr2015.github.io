@@ -1,2 +1,2 @@
-# barescare.github.io
-Barescare Marketting Webpage
+# bearscare.github.io
+Bearescare Marketing Webpage
