@@ -51,6 +51,22 @@
       color: #389ef8;
     }
 
+    /* Hide all sections by default */
+    .page {
+      display: none;
+      padding: 2rem;
+    }
+
+    /* Show the section that matches the URL hash (#about-us, #faq, #home) */
+    .page:target {
+      display: block;
+    }
+
+    /* Show Home by default when the page first loads (no hash in URL) */
+    body:not(:has(.page:target)) #home {
+      display: block;
+    }
+
     @media (max-width: 600px) {
       .navbar {
         flex-direction: column;
@@ -60,7 +76,6 @@
   </style>
 </head>
 <body>
-
   <header class="navbar">
     <a href="#home" class="logo">BearScare</a>
     <nav>
@@ -70,10 +85,20 @@
       </ul>
     </nav>
   </header>
-  <section id="home">
 
-    <p>This is BearScare! BearScare is a device made by the Tolland TechnoToads. It is used to scare bears away without harming them.
-    It is easy to use as well! It uses a camera</p>
+  <section id="home" class="page">
+    <h1>Home</h1>
+    <p>This is BearScare! BearScare is a device made by the Tolland TechnoToads. It is used to scare bears away without harming them. It is easy to use as well! It uses a camera.</p>
+  </section>
+
+  <section id="about-us" class="page">
+    <h2>About Us</h2>
+    <p>We are the Tolland TechnoToads.</p>
+  </section>
+
+  <section id="faq" class="page">
+    <h2>FAQ</h2>
+    <p>Q&A</p>
   </section>
 </body>
 </html>
