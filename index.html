@@ -78,25 +78,34 @@
     .text-column {
       flex: 1;                 /* Takes up all remaining space on the left */
     }
-
-    .side-image {
-      width: 35%;              /* Adjusts image size relative to screen */
-      max-width: 400px;        /* Prevents image from getting too huge */
-      height: auto;
-      flex-shrink: 0;          /* Keeps image from getting squished */
-      border-radius: 8px;      /* Optional: rounds the corners slightly */
+        /* Holds all your right-side images stacked vertically */
+    .image-column {
+      display: flex;
+      flex-direction: column;  
+      gap: 1.5rem;            
+      width: 35%;              
+      max-width: 400px;        
+      flex-shrink: 0;         
     }
 
-    /* Stack image on top of text on small phone screens */
+    .side-image {
+      width: 100%;          
+      height: auto;
+      border-radius: 8px;
+    }
+
+
     @media (max-width: 768px) {
       .home-layout {
         flex-direction: column;
       }
-      .side-image {
+      .image-column {
         width: 100%;
         max-width: 100%;
       }
     }
+
+
 
     @media (max-width: 600px) {
       .navbar {
