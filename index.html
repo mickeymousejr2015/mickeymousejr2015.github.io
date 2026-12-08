@@ -10,19 +10,7 @@
       margin: 0;
       padding: 0;
     }
-      .pinned-right-img {
-    float: right;          /* Forces text to wrap around the image */
-    position: sticky;      /* Pins the image as you scroll */
-    top: 20px;             /* Distance from the top of the screen where it locks */
-    margin-left: 20px;     /* Space between text and the image */
-    margin-bottom: 15px;   /* Space below the image */
-    width: 250px;
-  }
-    img {
-      max-width: 50%;
-      height: auto;
 
-    }
     body {
       font-family: system-ui, -apple-system, sans-serif;
       font-weight: bold;
@@ -80,6 +68,36 @@
       display: block;
     }
 
+    /* --- NEW: Two-Column Layout for Home --- */
+    .home-layout {
+      display: flex;
+      align-items: flex-start; /* Keeps image aligned at the top */
+      gap: 2rem;               /* Space between text and image */
+    }
+
+    .text-column {
+      flex: 1;                 /* Takes up all remaining space on the left */
+    }
+
+    .side-image {
+      width: 35%;              /* Adjusts image size relative to screen */
+      max-width: 400px;        /* Prevents image from getting too huge */
+      height: auto;
+      flex-shrink: 0;          /* Keeps image from getting squished */
+      border-radius: 8px;      /* Optional: rounds the corners slightly */
+    }
+
+    /* Stack image on top of text on small phone screens */
+    @media (max-width: 768px) {
+      .home-layout {
+        flex-direction: column;
+      }
+      .side-image {
+        width: 100%;
+        max-width: 100%;
+      }
+    }
+
     @media (max-width: 600px) {
       .navbar {
         flex-direction: column;
@@ -100,40 +118,51 @@
   </header>
 
   <section id="home" class="page">
-    <h1>Home</h1>
-    <p>This is BearScare! BearScare is a device made by the Tolland TechnoToads. It is used to scare bears away without harming them. It is easy to use as well! It uses a camera, lights, and sound.</p>
-    <h3>BearScare?</h3>
-    <p>BearScare is the name we chose for our product. It is meant to accomplish one goal, Keeping bears away from our habitats.
-      This isn't just about us not wanting bears to destroy our habitat, it is also about the bears! When the bears leave their important job in the forest, they are not helping the ecosystem. They don't help keep the food chain balanced!. Normally, they would spread seeds and eat other animals to keep the population down. However, because bears are moving into our areas they don't do that job!
-    </p>
-    <h3>Lights</h3>
-    <img src="IMG_0677.jpeg" alt="Image of BearScare Product" class="pinned-right-img">
-    <p>
-      The lights are one of the three parts to BearScare. In the beginning we were planning on using red lights to look like eyes, turns out those are more frightening for humans than bears. The bears (like dogs) 
-      can't see red. The lights all change to stop the bears from getting used to it. 
-    </p>
-    <h3>Sound</h3>
-    <p>
-      For the sound we put a micro sd card into a speaker and then it plays through the different sounds. We don't just have one sound, because just like with the lights, the bears will get used to it.
-      It plays through sounds like human voices and loud sounds.
-    </p>
-    <h3>Camera</h3>
-    <p>
-      We decided to use an infared camera and an onboard Artificial Intelligence model. This prevents false-fires and can still work in rain or snow, making it better than most products.
-      Because we use an infared camera it makes it possible to run our own AI models onboard using a glorified ESP-32.
-    </p>
-    <h2>Proogress, Progression, And Revision</h2>
-    <p>
-      Throughout our journey we have designed many things. However, the number of things that we revised is extremely large.
-      One of the big things that we changed was getting rid of movements, and getting rid of the red lights. But by far the biggest thing we changed was when we moved from putting the device in a bird feeder or trash can, to the forest edge. The reason for this is the fact that the smell of trash or bird feed could overpower the BearScare
-      and the bears would not care about them.
-    </p>
-    <h2>Experts</h2>
-    <p>
-      The biggest thing that helped us during our journey was the experts we talked to. Among them was, Tracy Rittenhouse, Akiebia Hicks, And Frank Cervo. Tracy Rittenhouse told us many things about bears however, Akiebia Hicks was the one who talked to us the most about 
-      our design and helped us revise it the most. She was the one who steered us away from locks and other difficult to use mechanisms.
-    </p>
+    <div class="home-layout">
 
+      <div class="text-column">
+        <h1>Home</h1>
+        <p>This is BearScare! BearScare is a device made by the Tolland TechnoToads. It is used to scare bears away without harming them. It is easy to use as well! It uses a camera, lights, and sound.</p>
+        
+        <h3>BearScare?</h3>
+        <p>BearScare is the name we chose for our product. It is meant to accomplish one goal, Keeping bears away from our habitats.
+          This isn't just about us not wanting bears to destroy our habitat, it is also about the bears! When the bears leave their important job in the forest, they are not helping the ecosystem. They don't help keep the food chain balanced!. Normally, they would spread seeds and eat other animals to keep the population down. However, because bears are moving into our areas they don't do that job!
+        </p>
+        
+        <h3>Lights</h3>
+        <p>
+          The lights are one of the three parts to BearScare. In the beginning we were planning on using red lights to look like eyes, turns out those are more frightening for humans than bears. The bears (like dogs) 
+          can't see red. The lights all change to stop the bears from getting used to it. 
+        </p>
+        
+        <h3>Sound</h3>
+        <p>
+          For the sound we put a micro sd card into a speaker and then it plays through the different sounds. We don't just have one sound, because just like with the lights, the bears will get used to it.
+          It plays through sounds like human voices and loud sounds.
+        </p>
+        
+        <h3>Camera</h3>
+        <p>
+          We decided to use an infared camera and an onboard Artificial Intelligence model. This prevents false-fires and can still work in rain or snow, making it better than most products.
+          Because we use an infared camera it makes it possible to run our own AI models onboard using a glorified ESP-32.
+        </p>
+        
+        <h2>Proogress, Progression, And Revision</h2>
+        <p>
+          Throughout our journey we have designed many things. However, the number of things that we revised is extremely large.
+          One of the big things that we changed was getting rid of movements, and getting rid of the red lights. But by far the biggest thing we changed was when we moved from putting the device in a bird feeder or trash can, to the forest edge. The reason for this is the fact that the smell of trash or bird feed could overpower the BearScare
+          and the bears would not care about them.
+        </p>
+        
+        <h2>Experts</h2>
+        <p>
+          The biggest thing that helped us during our journey was the experts we talked to. Among them was, Tracy Rittenhouse, Akiebia Hicks, And Frank Cervo. Tracy Rittenhouse told us many things about bears however, Akiebia Hicks was the one who talked to us the most about 
+          our design and helped us revise it the most. She was the one who steered us away from locks and other difficult to use mechanisms.
+        </p>
+      </div>
+      <img src="IMG_0677.jpeg" alt="Image of BearScare Product" class="side-image">
+      
+    </div>
   </section>
 
   <section id="about-us" class="page">
@@ -147,3 +176,4 @@
   </section>
 </body>
 </html>
+
