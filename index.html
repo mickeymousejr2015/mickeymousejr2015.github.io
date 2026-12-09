@@ -158,14 +158,14 @@
           Because we use an infared camera it makes it possible to run our own AI models onboard using a glorified ESP-32.
         </p>
         
-        <h2>Progress, Progression, And Revision</h2>
+        <h3>Progress, Progression, And Revision</h3>
         <p>
           Throughout our journey we have designed many things. However, the number of things that we revised is extremely large.
           One of the big things that we changed was getting rid of movements, and getting rid of the red lights. But by far the biggest thing we changed was when we moved from putting the device in a bird feeder or trash can, to the forest edge. The reason for this is the fact that the smell of trash or bird feed could overpower the BearScare
           and the bears would not care about them.
         </p>
         
-        <h2>Experts</h2>
+        <h3>Experts</h3>
         <p>
           The biggest thing that helped us during our journey was the experts we talked to. Among them was, Tracy Rittenhouse, Akiebia Hicks, And Frank Cervo. Tracy Rittenhouse told us many things about bears however, Akiebia Hicks was the one who talked to us the most about 
           our design and helped us revise it the most. She was the one who steered us away from locks and other difficult to use mechanisms.
@@ -189,6 +189,27 @@
     <h2>FAQ</h2>
     <h3>How did you come up with this problem?</h3>
   </section>
+    
+    <script>
+    function updateTabTitle() {
+      const hash = window.location.hash;
+
+      if (hash === "#about-us") {
+        document.title = "BearScare - About Us";
+      } else if (hash === "#faq") {
+        document.title = "BearScare - FAQ";
+      } else {
+        document.title = "BearScare - Home";
+      }
+    }
+
+    window.addEventListener("hashchange", updateTabTitle);
+
+    updateTabTitle();
+  </script>
+
+
+
 </body>
 </html>
 
